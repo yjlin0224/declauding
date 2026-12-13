@@ -250,6 +250,12 @@ Three fail on the old code; the others check behaviour the old code never reache
 
 All five expression shapes — attribute access, subscript, calls, nested calls, string literals — leave current on NAME('b'), and the full template renders correctly.
 
+## Entry 61 specimens (Opus 5.5 session replies)
+
+When the full model checks several draft tokens at once, those tokens route to more distinct experts, which means more reads from disk.
+
+It measured about 29 docs/s, so all 523k documents should take about 5 hours, which means no subsample is needed.
+
 ## Entries 57 to 60 and the write-for-humans additions (v0.18.0)
 
 A specimen followed by a skill name comes from that skill in this repo. The
@@ -302,8 +308,10 @@ skill/
 
 ## From the claudisms list
 
-Specimens from apchat-agent/claudisms-skill, items 1 to 128, as the list gives
-them.
+Specimens drawn from the claudisms list (apchat-agent/claudisms-skill). Most
+lines trigger a linter rule; the last three ("Famous in this house", "The check
+follows", "The tarball") are for the sentence pass, which
+no rule reaches.
 
 The verdict is in, and it did it properly.
 
@@ -343,10 +351,14 @@ The check follows; the design is a separate step.
 
 The tarball was reported as deleted.
 
-Negatives that must stay silent — notation, a number changing value, CLI flags,
-arithmetic and code spans:
+Negatives that must stay silent. Each line looks like a rule's pattern but is
+legitimate: an arrow for a number changing value or inside code (arrow chain),
+plus signs in arithmetic and a language name (stack slogan), "you already know"
+as a plain condition, and hyphenated names in code spans. The lines are a list
+so that the fragment-run check, which skips lists, does not read them as
+fragment cadence:
 
-Size went from 115,717 → 60,147 bytes. Run `input → parser → output` as written.
-Pass `--tasks tasks.jsonl` and `--schema schema.json`. The total is 2 + 2 + 4.
-The library supports C++ and C. If you already know SQL, skip to joins.
-Set `prefers-color-scheme` to dark.
+- Size went from 115,717 → 60,147 bytes. Run `input → parser → output` as written.
+- Pass `--tasks tasks.jsonl` and `--schema schema.json`. The total is 2 + 2 + 4.
+- The library supports C++ and C. If you already know SQL, skip to joins.
+- Set `prefers-color-scheme` to dark.

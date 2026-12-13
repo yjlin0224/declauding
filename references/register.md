@@ -1,15 +1,18 @@
 # The register
 
 Every entry: the **tell** (surface pattern to scan for), why it is a tic, the
-**fix**, and a real before/after. Entries are grouped by mechanism because the
-lexical bans always leak — new phrasings arrive faster than a phrase list grows.
-Scan at the sentence level, not the phrase level.
+**fix**, and a real before/after. Entries are grouped by mechanism, because a
+list of banned phrases always leaks: new phrasings arrive faster than the list
+grows. Scan at the sentence level, not the phrase level.
+
+Entries are numbered in the order they joined the register, so a family can
+span ranges that are not adjacent. The five families and their ranges are in
+the table under "The generative test" in `SKILL.md`.
 
 Several entries carry variants from the
 [claudisms list](https://github.com/apchat-agent/claudisms-skill) (128 items,
-Apache 2.0), compared against this register on 2026-12-08. They are folded into
-the entry whose mechanism they share rather than numbered on their own; a
-specimen taken from the list is marked with its item number.
+Apache 2.0). Its phrasings appear in the tell lists; a before/after pair taken
+from it is marked with its item number.
 
 ---
 
@@ -28,7 +31,7 @@ Generative test, per sentence: *stating or staging?*
 **Tell:** says what something is NOT before saying what it is — "It's not that X,
 it's that Y", "The problem wasn't A. It was B.", "not because P — because Q",
 "X, not Y" as a closer, "doesn't just X, it Y's", "Don't call it X. Call it
-Y.", "suggestions only, never auto-rewrite". The phantom counterfactual is the
+Y." The phantom counterfactual is the
 same move with *instead of* or *rather than*: "chased it instead of filing it",
 when nobody had proposed filing it.
 
@@ -76,7 +79,7 @@ carry itself, the problem is the content.
 **Watch for reuse.** Emphasis is a budget. The same designation twice in one
 piece ("the part that matters" / "the part that transfers") is no longer
 emphasis, and reuse is the easiest instance to catch. `declaude_lint.py` groups
-its own hits and reports a `reuse` block for any construction used twice, so this
+its hits and reports a `reuse` block for any construction used twice, so this
 one costs nothing to check.
 
 ---
@@ -138,7 +141,8 @@ A bare *That is* pointing back at the whole previous sentence is the same
 placeholder:
 
 > was: *That is the floor to beat.*
-> now: *So 9 of 15 is the floor to beat.* (claudisms list, item 126)
+> now: *So 9 of 15 is the floor to beat.* (claudisms list, item 126; the
+> previous sentence gave the 9 of 15)
 
 ---
 
@@ -195,9 +199,8 @@ coy rules. PR bodies, READMEs and reference docs keep flat noun-phrase labels.
 line; a sentence that withholds the noun to force a break; "1, 2, and then 3 —
 the killer"; "Then the part that almost killed it."; "But here's where it gets
 interesting." Detective labels belong here: "The smoking gun:" before a log
-line, "the moment of truth:" before a test result. So do the announcer opening
-("The verdict is in, and it did it properly.") and a reply that opens by
-quoting its own previous ending and answering it.
+line, "the moment of truth:" before a test result. So does the announcer opening:
+"The verdict is in, and it did it properly."
 
 **Why:** suspense is a fiction technique. In technical writing it costs the
 reader time to buy the writer a beat.
@@ -265,11 +268,12 @@ be quoted. It also grades your own argument.
 Where a landing is genuinely wanted, land on a fact: *"Default retries are back
 to 3."*
 
-The summary-tag closer labels the paragraph instead of compressing it: *The
-check follows; the design is a separate step.* Delete it; a reworded tag is
-still a tag. The balanced antithesis does the same work mid-paragraph — "A
+The summary-tag closer labels the paragraph instead of compressing it, as in
+the last line of a paragraph describing a check: *The check follows; the design
+is a separate step.* Delete it; a reworded tag is
+still a tag. The balanced antithesis packs a point into a quotable line mid-paragraph — "A
 beats B; C beats D", "X is mortal; Y outlives it" — and one per section is the
-budget. Past that, keep the best and state the rest plainly. A second
+budget. Past that, keep the best and write the rest as ordinary sentences. A second
 paraphrase of a point already made, with no new purpose, is a closer that did
 not wait for the end of the paragraph.
 
@@ -423,7 +427,8 @@ drop, "exactly" where the contrast already carries it.
 Entries 1 to 23 are staging mechanisms: a sentence built so the reader feels a
 finding arrive. Entries 24 to 36 are a different family. They come from the
 Wikipedia AI Cleanup project's *Signs of AI writing*, by way of the
-[humanizer](https://github.com/blader/humanizer) skill, and they show up in the
+[humanizer](https://github.com/blader/humanizer) skill; entries 59 and 60, from
+write-for-humans, join them later in this file. They show up in the
 flatter registers — encyclopedic summary, product copy, README boilerplate,
 pasted chat transcripts — where the writing is not staging anything, just
 running on defaults.
@@ -583,8 +588,7 @@ labels only where they are a real index (a term being defined, an option name).
 defined, an option or flag name, a case name in a table of cases.
 
 A label that does not restate its item can still be a habit. Bold-label-colon on
-every item of every list (one writer counted it in 125 of their last 273
-replies) is decoration; drop the bold, or write the list as sentences.
+every item of every list is decoration; drop the bold, or write the list as sentences.
 
 ---
 
@@ -655,8 +659,8 @@ a caveat and stays. See the Overcorrection section of `SKILL.md`.
 
 A hypothesis gets one label. Hedging it in every sentence buries it, and
 stating it as a finding claims a test that did not run. Say once that it is a
-hypothesis, then develop it plainly, and say what it has done so far beside
-what it predicts.
+hypothesis, then develop it, and give the evidence for it so far beside what
+it predicts.
 
 ---
 
@@ -736,7 +740,7 @@ The passive does the same in an error report, and it matters most when the
 missing actor is the writer:
 
 > was: *The tarball was reported as deleted.*
-> now: *I told him his data was gone.* (claudisms list, item 98)
+> now: *I reported the tarball as deleted.* (claudisms list, item 98)
 
 **Earned when** the register is genuinely clipped throughout — release notes, a
 feature table, a CLI help string.
@@ -763,8 +767,7 @@ both positions is a cluster member.
 
 ## 37. Dressed metaphor
 
-Back in the staging family, not the encyclopedic one, and numbered last because
-it arrived last.
+Part of the staging family.
 
 **Tell:** a figure of speech standing in for a mechanism you could have named —
 "wearing the costume of", "dressed up as", "in a new hat", "is X in Y's
@@ -787,19 +790,19 @@ always shorter and less pleased with itself.
 **Earned when** the metaphor is the clearest available description and no plain
 noun fits. Delete the ones doing significance work, not the ones doing work.
 
-Three variants. A literary verb on a routine fact: *neither the words nor the
-dice move the melody* for *neither the prompt nor the sampling settings change
-the melody*. A personified time span: *wider than the evening thought*. A
-borrowed frame, such as a famous quotation the piece is built around. Below
-them sits the default idea: the figure every model reaches for on a topic (asked
-for a metaphor about time, 25 models converged on "river" and "weaver"; Jiang
-et al., NeurIPS 2025). Replacing its words leaves the idea, so the fix is the
-writer's own image or none.
-
 **No regex reaches this one.** `declaude_lint.py` cannot see it, and a phrase
 list for it would be three entries long and obsolete by the next draft. It is
 caught on the sentence pass or not at all. Both specimens above shipped past a
 clean lint report.
+
+Three variants of the figure itself. A literary verb on a routine fact: *neither the words nor the
+dice move the melody* for *neither the prompt nor the sampling settings change
+the melody*. A personified time span: *wider than the evening thought*. A
+borrowed frame, such as a post built around a famous quotation. Beneath
+them is the default idea: the figure every model reaches for on a topic (asked
+for a metaphor about time, 25 models converged on "river" and "weaver"; Jiang
+et al., NeurIPS 2025). Replacing its words leaves the idea, so the fix is the
+writer's own image or none.
 
 ---
 
@@ -953,7 +956,8 @@ need one.
 Entries 43 to 47 are the register this skill produces, once the staging is gone.
 They come from a count rather than from a draft: the cluster of GitHub pull
 request descriptions that went from 0.70% of early 2025 to 39.5% of August 2026,
-whose highest-lift words are `load-bearing`, `plainly`, `quietly`, `refusal`,
+whose highest-lift words (the words most overrepresented in it, by the ratio of
+their frequency inside the cluster to outside it) are `load-bearing`, `plainly`, `quietly`, `refusal`,
 `re-derived`, `asserted`, `nobody`, `genuinely`, `outright`, `byte-identical`.
 `references/corpus.md` carries the method, the numbers and the limits.
 
@@ -978,7 +982,7 @@ each entry has an earned column. Do not treat any of these words as a blocklist;
 the corpus cluster. The adverb asserts the reader's reaction — that this is
 obvious, that it happened without noise, that the check was real — where the
 sentence has not shown it. "Provably correct" without the proof is "correct" with
-a costume on. It is entry 23 in the flat register: the modifier pre-loads the
+a costume on. It is entry 23, the editorializing modifier, in the flat register: the modifier pre-loads the
 verdict.
 
 **Fix:** delete it, or replace it with what makes it true.
@@ -994,10 +998,10 @@ against a version that logs, "identically" against a version that differs. One
 adverb carrying a comparison is information; three in a paragraph is a register.
 
 The intensifiers "obviously", "clearly" and "it is clear that" belong here, and
-readers tend to doubt what a writer insists on (Williams and Bizup, lesson 9).
+readers tend to doubt what a writer insists on (Williams and Bizup, *Style: Lessons in Clarity and Grace*, lesson 9).
 The linter leaves them to the sentence pass, because careful human prose uses
 them too. In *so the 67% is real*, "real" pads a number that was already the
-claim, and "live" does the same. State the number's limit instead: what the
+claim. State the number's limit instead: what the
 67% is a share of, and how many runs it rests on.
 
 ---
@@ -1477,8 +1481,9 @@ the property, then the name.
 
 **Earned:** the document is internal and every reader knows the term, or the
 term is introduced once and the document uses it often enough to repay the
-introduction. Entry 53 is the stacked form of the same failure; step 4a's
-newcomer read is the most reliable way to find these.
+introduction. Entry 53 is the stacked form of the same failure. A reader who does not share
+the writer's context finds these most reliably; SKILL.md step 4a describes how
+to hand a text to one, and the method works on any draft.
 
 ---
 
@@ -1562,6 +1567,68 @@ a monorepo package map.
 
 ---
 
+## Entry 61
+
+Measured rather than spotted. James Tauber's
+[Model Register](https://jtauber.github.io/model-register/) (December 2026)
+scored replies from eleven models to the same 40 prompts on the 67 features of
+Biber's *Variation across Speech and Writing* (1988), using his
+[CLEF](https://github.com/jtauber/clef) feature catalogue. Six features put all
+six Claude releases sampled on one side and all five Gemini and GPT releases on
+the other. Four of them leave Claude nearer Biber's human reference corpus than
+the other models: present tense, demonstrative pronouns, synthetic negation
+(*no*, *neither*, *nor*) and fewer infinitives. Do not edit those toward the
+other models. The other two are Claude habits against the human reference.
+Emphatics (*just*, *really*, *so* + adjective, *a lot*) are the first; CLEF's
+rule also counts every *more* and *most*, so the measured gap does not say how
+much of it is comparatives, and entry 43 already covers the intensifiers. The
+second is entry 61.
+
+---
+
+## 61. Sentence relative
+
+**Tell:** a comma and *which* whose antecedent is the whole preceding clause,
+not a noun: ", which means", ", which is why", ", which meant", ", which
+usually hurts quality", ", which caused". The linter's density check fires at
+two in one document.
+
+**Why:** the clause carries a consequence, often the point of the sentence, in
+a tail where it reads as an afterthought. The reader has to work out what
+*which* refers to, and a noun just before the comma offers itself as the
+antecedent: in "those tokens route to more distinct experts, which means more
+reads from disk", the experts can be read as what means something. In the Model
+Register samples every Claude release (Fable 5.1 and 5.2, Opus 5 and 5.5,
+Sonnet 5 and 5.5) wrote 0.30 to 0.73 per 1,000 words, every Gemini and GPT
+release 0.00 to 0.19. Biber edited his counts for this feature by hand, and his
+human reference has 0.10. Those ranges are pooled over two rounds. Within a
+single round or prompt set they overlap, but the Claude average stayed at least
+twice the others' in every split.
+
+Entry 25 is the same tail built from a participle, and entry 39 is the tail
+that states a general truth. Here the tail states a specific consequence, and
+the consequence is usually worth keeping.
+
+**Fix:** end the sentence at the comma. State the consequence as a sentence of
+its own whose subject names the cause, or join the two facts with *so* when the
+second follows from the first.
+
+> was: *When the full model checks several draft tokens at once, those tokens
+> route to more distinct experts, which means more reads from disk.* (Opus 5.5)
+> now: *When the full model checks several draft tokens at once, those tokens
+> route to more distinct experts. More experts mean more reads from disk.*
+
+> was: *It measured about 29 docs/s, so all 523k documents should take about 5
+> hours, which means no subsample is needed.* (Opus 5.5)
+> now: *It measured about 29 docs/s. At that rate all 523k documents should
+> take about 5 hours, so no subsample is needed.*
+
+**Earned:** one in a document with a short tail and no noun before the comma
+to mislead the reader. A *which* that modifies a noun is an ordinary
+non-restrictive relative and not this entry: "the 4-bit pack, which is 1.9 GB".
+
+---
+
 ## Quick self-check before shipping an edit
 
 1. Does any sentence exist to make a finding feel bigger than it is?
@@ -1600,3 +1667,5 @@ a monorepo package map.
 19. Does each count match the things it names, is each number marked as
     measured or predicted, and where the text says "most" or "every", is the
     count available to give instead?
+20. Does a ", which means" or ", which is why" tail carry the point of its
+    sentence? Give the consequence a sentence of its own. Entry 61.
