@@ -150,7 +150,7 @@ variants folded into the matching entries, the checks in SKILL.md on how
 sentences connect, and several linter rules.
 [`CHANGELOG.md`](CHANGELOG.md) has the history of each addition.
 
-Related skills: [challenging](https://github.com/oaustegard/claude-skills/tree/declauding-v0.19.0/challenging) runs an adversarial review of a
+Related skills: [challenging](https://github.com/oaustegard/claude-skills/tree/declauding-v0.20.0/challenging) runs an adversarial review of a
 draft's voice and returns findings rather than text;
-[crafting-instructions](https://github.com/oaustegard/claude-skills/tree/declauding-v0.19.0/crafting-instructions) covers prompts, which have a
+[crafting-instructions](https://github.com/oaustegard/claude-skills/tree/declauding-v0.20.0/crafting-instructions) covers prompts, which have a
 different target register.
