@@ -2,6 +2,30 @@
 
 All notable changes to the `declauding` skill are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.22.2] - 2026-12-22
+
+### Other
+
+- Seven skills: use Sonnet 5.6; fix cache-read prices
+
+## [0.22.1] - 2026-12-22
+
+### Other
+
+- Fix contradictions and unclear references in six skills after a newcomer read
+
+## [0.22.0] - 2026-12-22
+
+### Other
+
+- Remove Haiku 4.5 from nine skills
+
+## [0.21.2] - 2026-12-20
+
+### Other
+
+- Trim the eight longest skill descriptions to their trigger phrases (#808)
+
 ## [0.21.2] - 2026-12-20
 
 ### Changed
