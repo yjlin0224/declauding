@@ -1,32 +1,38 @@
 ---
 name: declauding
-description: "Load without being asked for any deliverable that is prose a person will read (PR description, commit message, README, doc, postmortem, blog post, review comment, report), and run it on the draft before publishing: it removes phrasings typical of model-written text and checks the rewrite kept the claims. Also for 'de-claude', 'de-slop', 'humanize this', 'this reads like AI'. Not for fiction, code or quoted text; adversarial review goes to the `challenging` skill."
+description: "Load without being asked before writing any deliverable that is prose a person will read (PR description, commit message, README, doc, postmortem, blog post, review comment, report), and check the draft with it before publishing. It teaches plain writing through before-and-after pairs, removes phrasings typical of model-written text and checks the rewrite kept the claims. Also for 'de-claude', 'de-slop', 'humanize this', 'this reads like AI'. Not for fiction, code or quoted text; adversarial review goes to the `challenging` skill."
 metadata:
-  version: 0.22.5
+  version: 0.24.0
 ---
 
 # Declauding
 
 Skill folder: `${CLAUDE_SKILL_DIR}`. Paths that begin with it point into this skill's own files. If you see CLAUDE_SKILL_DIR unexpanded (in a reference file, or when this file was read without Claude Code loading it as a skill), it stands for the folder this SKILL.md was read from.
 
-Turn LLM-shaped prose into prose that a human technical writer would have written.
+Turn prose that runs on a language model's stock habits into prose that says
+what its author means, plainly enough for the reader to use. The author may be
+a person or a model. `references/register.md`, called the register below,
+catalogues these habits (tics) in numbered entries, grouped into families. The
+reason to change one is what it costs the reader.
 
-It has two output modes. **Clean** (the default) returns only the rewritten
-text. **Annotated** returns a single-file HTML artifact: the rewritten text with
-every changed passage marked, and for each mark the original, the tic's name and
-the reason it goes. A toggle hides the marks so the result can be read straight
-through.
+The rewrite comes in one of two formats. **Clean** (the default) is the
+rewritten text with no marks in it. **Annotated** returns a single-file HTML
+artifact: the rewritten text with every changed passage marked, and for each
+mark the original, the tic's name and the reason for the change. A toggle hides
+the marks so the result can be read straight through.
 
 What you deliver depends on how the skill was called:
 - **Pasted text** (default) — the user gives text in the conversation. Return
   the rewrite, plus a short list of what changed if the edit was substantial.
 - **File** — the user points at a path. Rewrite the file in place and report a
   summary in the conversation rather than pasting the whole result back. Edit
-  prose only: leave code blocks, frontmatter, data, link targets and quoted
-  specimens alone.
+  prose only: leave code blocks, frontmatter, data, link targets and text
+  quoted as an example alone.
 - **Embedded** — another skill or agent is calling this as one step of a larger
   job (a PR description, a commit message, a doc). Return the final text and
   nothing else. No preamble, no summary, no tic list.
+
+When you are writing the piece yourself, deliver it the way the task asks.
 
 ## Do not invent specifics
 
@@ -49,6 +55,34 @@ author said nothing about testing, is invented. So is a change in certainty:
 "might fail" does not become "fails", and a predicted number does not become a
 measured one.
 
+## When the draft is your own
+
+When you wrote the draft, or are about to, you are its author, and this skill is
+teaching material. Each before-and-after pair in `references/register.md` is a
+preference with its reason attached, the in-context counterpart of the
+comparisons used in preference training. Learn the reason and apply it to
+sentences the entries never list. If you have not started writing, read the
+register families that suit the genre first (step 3 of the Workflow lists them
+by genre; for anything else, take Staging and Flat certainty) and write that way
+from the first draft. That works better than repair: in a test on six blog-post
+briefs, with Opus writing several versions of each and Sonnet counting sentences
+built for effect, posts written without the skill averaged 2.0, the same posts
+after repair 0.4, and posts written with the skill loaded 0.04 (1 sentence in 24
+posts).
+
+- What you think stays. Your judgments, preferences, doubts and humour are
+  content, in the first person if that is how you hold them. Rewriting "I would
+  not ship this" as "shipping is not recommended" loses your claim.
+- Write as yourself. Do not borrow a human's biography (a childhood, a commute,
+  a former job), and do not flatten the text into nobody's voice.
+- You can overrule an entry. Keep a sentence that matches one when it says what
+  you mean better than the entry's fix does, and give the reason in one line
+  when you report to the user (when embedded, keep it without comment). "It
+  sounds better" is the habit speaking; name what the reader would lose. You
+  cannot overrule the rules against inventing specifics and dropping claims.
+- When an entry is wrong in general, say so to the user and propose the change
+  (see Extending). Bring the sentence it got wrong and what the fix cost it.
+
 ## The generative test
 
 Most entries in `references/register.md` (the staging, flat-certainty and
@@ -65,7 +99,7 @@ ranges that are not adjacent.
 | Entries | Family | Mechanism |
 |---|---|---|
 | 1–23, 37–42 | Staging | The sentence performs a finding arriving: reveals, verdict headers, aphoristic closers, welded epigrams |
-| 24–36, 59–61 | Encyclopedic and chatbot | Nothing is staged; the writing runs on defaults: copula avoidance, participle tails, forced triads, chatbot residue, brochure copy, build-and-test detail in a user's document, a consequence tacked on with ", which means". 59 and 60 from [write-for-humans](https://tangled.org/apex.atproto.ceo/write-for-humans-skill); 61 from Tauber's [Model Register](https://jtauber.github.io/model-register/) |
+| 24–36, 59–62 | Encyclopedic and chatbot | Nothing is staged; the writing runs on defaults: copula avoidance, participle tails, forced triads, chatbot residue, brochure copy, build-and-test detail in a user's document, a consequence tacked on with ", which means", the user's prompts quoted back at the reader. 59 and 60 from [write-for-humans](https://tangled.org/apex.atproto.ceo/write-for-humans-skill); 61 from Tauber's [Model Register](https://jtauber.github.io/model-register/) |
 | 43–47 | Flat certainty | What a draft tends to become once its staging is removed. An adverb, compound or absolute negative stands in for evidence: `plainly`, `quietly`, `refusal`, `re-derived`, `byte-identical`, `nothing` |
 | 48–52 | Confiding essayist | Staging aimed at the reader's trust: announced honesty, stranded auxiliaries, obituary headlines. From Simon Willison's [llm-cliche-highlighter](https://github.com/simonw/tools/blob/main/llm-cliche-highlighter.html) as of 2026-08-27 |
 | 53–58 | Compressed syntax | Nothing is staged; a claim is packed into fewer words than a reader can parse: noun stacks, verbed nouns, dropped *that*, a subject waiting behind a list for its verb, an arrow for a verb, a coined term never introduced. The fix makes the sentence longer. From [arXiv 2610.29162](https://arxiv.org/abs/2610.29162); 57 and 58 from [write-for-humans](https://tangled.org/apex.atproto.ceo/write-for-humans-skill) |
@@ -381,7 +415,7 @@ embedding similarity.
 The script guards claims and ignores voice, so treat each finding as a question
 to answer. For a rephrasing it cannot see through, pass `--waive STRING` with the string the report flagged, and repeat the flag
 for each string. Then check
-the rewrite for four failure modes, all of them common:
+the rewrite for five failure modes:
 - Content lost. Ask it as a question and answer it claim by claim, not paragraph
   by paragraph: *does the rewrite drop a claim the source made?* A dropped
   superlative leaves the paragraph looking intact, which is why the
@@ -394,6 +428,12 @@ the rewrite for four failure modes, all of them common:
   original's shape pull against each other, keep the information.
 - Claims changed. Rewriting "the drop is largest where chains are longest" into
   "long chains cause the drop" is an edit that invents a finding. Change the register, never the claim.
+- Caveats moved. For each caveat, condition, "this" and "it" in the source, name
+  the claim it attaches to, then confirm that it attaches to the same claim in
+  the rewrite. Merging, splitting and reordering sentences can move one. If "I
+  measured this on one laptop" followed the cache result and now follows the
+  parser result, both claims have changed although every word survives. The diff
+  script cannot see this.
 - Facts invented. Ask it directly: does the rewrite state any name, number, date
   or citation that is not in the source? See "Do not invent specifics" above.
 - Mush. See Overcorrection below.
@@ -428,7 +468,8 @@ opinions. That is worse than the tics.
   itself.
 - Do not delete first-person judgment. "I did not expect the overlap to survive
   a 3x range in bits per weight" is exactly right — specific, falsifiable,
-  personal. Human technical writers state preferences and surprise directly.
+  personal. Good technical writers state preferences and surprise directly, and
+  so can you when the draft is yours.
 - Do not enforce uniform sentence length. Short for facts, compound for
   dependencies and caveats. Variation carries information; monotony is its own
   tell.
@@ -442,10 +483,12 @@ opinions. That is worse than the tics.
   irregular punctuation that the author's voice does not have is a tic of its
   own.
 
-## Signs of a person writing
+## Signs of an author
 
-These are evidence of a person writing. Editing them out is how a register pass
-makes a draft worse, and each one is easier to destroy than to put back.
+These show that someone in particular wrote the text and meant it. Editing them
+out is how an editing pass makes a draft worse, and each one is easier to
+destroy than to put back. In your own draft, keep the ones that are true of you
+and add none for effect.
 
 - **Specific, hard-to-fabricate detail.** A street name, an odd quote, "the guy
   who used to run the build before he left". Models tend to round specifics off,

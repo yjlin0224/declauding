@@ -2,6 +2,43 @@
 
 All notable changes to the `declauding` skill are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.24.0] - 2026-12-31
+
+### Added
+
+- Entry 62, quoted prompt: a write-up that quotes what the user typed to the model. The linter reports three or more framed quotations in a document.
+
+## [0.23.4] - 2026-12-31
+
+### Other
+
+- declauding 0.23.4: check that caveats still qualify the same claim
+
+## [0.23.3] - 2026-12-31
+
+### Other
+
+- declauding 0.23.3: say plainly in the README that reading first works best
+- declauding 0.23.2: explain the test figures and what to read before writing
+
+## [0.23.1] - 2026-12-31
+
+### Other
+
+- declauding 0.23.1: fix what a newcomer read of 0.23.0 tripped over
+
+## [0.23.0] - 2026-12-31
+
+### Other
+
+- declauding 0.23.0: treat the model as an author when the draft is its own
+
+## [0.22.5] - 2026-12-25
+
+### Fixed
+
+- leftover script bugs and newcomer-unclear doc wording
+
 ## [0.22.4] - 2026-12-25
 
 ### Fixed
